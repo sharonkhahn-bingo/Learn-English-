@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하루영어 - 매일 10분 원어민 영어 학습</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-en {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+          하루
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-slate-900 leading-tight">하루영어</h1>
+          <p class="text-[11px] text-slate-500 leading-none hidden sm:block">한국인을 위한 매일 10분 실전 영어</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold" title="연속 학습일">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span id="header-streak">0일</span>
+        </div>
+        <!-- XP Badge -->
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold" title="누적 경험치">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i>
+          <span id="header-xp">0 XP</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-slate-200 sticky top-14 z-20">
+    <div class="max-w-4xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto hide-scrollbar">
+      <button data-tab="today" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap transition-colors">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        <span>오늘의 학습</span>
+      </button>
+      <button data-tab="wordbook" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>단어장</span>
+        <span id="wordbook-count-badge" class="ml-0.5 px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded-full text-[11px]">0</span>
+      </button>
+      <button data-tab="situations" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        <i data-lucide="messages-square" class="w-4 h-4"></i>
+        <span>상황별 회화</span>
+      </button>
+      <button data-tab="stats" class="nav-tab flex items-center gap-1.5 px-3 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <span>학습 기록</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 pb-20">
+    <!-- TAB 1: TODAY'S LESSON -->
+    <section id="tab-today" class="space-y-5">
+      <!-- Level & Day Selector + Daily Progress -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold text-slate-500">난이도</span>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1">
+              <button data-level="beginner" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-600 shadow-sm">초급</button>
+              <button data-level="intermediate" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">중급</button>
+              <button data-level="business" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">실전/비즈니스</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="day-select" class="text-xs font-semibold text-slate-500">레슨</label>
+            <select id="day-select" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </select>
+          </div>
+        </div>
+
+        <!-- Daily Progress Bar -->
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold text-slate-700">오늘의 학습 목표</span>
+            <span id="daily-progress-text" class="font-bold text-indigo-600">0 / 3 완료</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="daily-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-3 text-[11px]">
+            <div id="step-badge-expr" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-200">
+              <i data-lucide="circle" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">1. 핵심 표현</span>
+            </div>
+            <div id="step-badge-quiz" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-200">
+              <i data-lucide="circle" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">2. 미니 퀴즈</span>
+            </div>
+            <div id="step-badge-speak" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-200">
+              <i data-lucide="circle" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="truncate">3. 말하기 연습</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 1: Expression of the Day -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="lesson-tag" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold mb-2">DAY 1 · 필수 회화</span>
+            <h2 id="lesson-expr" class="font-en text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"></h2>
+            <p id="lesson-phonetic" class="text-xs text-slate-500 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-tts-slow" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors" title="느리게 듣기 (0.75배속)">
+              <i data-lucide="turtle" class="w-3.5 h-3.5"></i>
+              <span>0.75x</span>
+            </button>
+            <button id="btn-tts-normal" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors" title="원어민 발음 듣기">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <button id="btn-bookmark-expr" class="p-2.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-slate-400 transition-colors" title="단어장에 저장">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+          <div class="flex items-baseline gap-2">
+            <span class="text-xs font-bold text-indigo-600 shrink-0">자연스러운 뜻</span>
+            <p id="lesson-meaning" class="text-base font-bold text-slate-900"></p>
+          </div>
+          <p id="lesson-nuance" class="text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+
+        <!-- Konglish vs Native Comparison -->
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-rose-700 mb-1">
+              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+              <span>한국인이 흔히 쓰는 직역</span>
+            </div>
+            <p id="lesson-konglish" class="font-en text-sm font-medium text-rose-900"></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 mb-1">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              <span>원어민의 자연스러운 표현</span>
+            </div>
+            <p id="lesson-native" class="font-en text-sm font-semibold text-emerald-900"></p>
+          </div>
+        </div>
+
+        <!-- Examples -->
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">실전 예문</h3>
+          <div id="lesson-examples" class="space-y-2"></div>
+        </div>
+
+        <div class="pt-1 flex justify-end">
+          <button id="btn-complete-expr" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>표현 학습 완료 (+20 XP)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Daily Mini Quiz -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="help-circle" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">오늘의 미니 퀴즈</h3>
+          </div>
+          <span id="quiz-counter" class="text-xs font-semibold text-slate-500">1 / 3</span>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Card 3: Shadowing & Speaking Practice -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">1분 쉐도잉 말하기</h3>
+          </div>
+          <span class="text-xs text-slate-500">원어민 속도에 맞춰 소리 내어 읽어보세요</span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p id="speak-target-en" class="font-en text-lg font-bold text-slate-900"></p>
+          <p id="speak-target-ko" class="text-sm text-slate-600"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-speak-listen" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold flex items-center gap-2 transition-colors">
+            <i data-lucide="volume-2" class="w-4 h-4 text-indigo-600"></i>
+            <span>먼저 들어보기</span>
+          </button>
+          <button id="btn-speak-record" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition-colors">
+            <i data-lucide="mic" class="w-4 h-4"></i>
+            <span id="speak-record-label">마이크로 따라 말하기</span>
+          </button>
+          <button id="btn-speak-selfcheck" class="px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-semibold flex items-center gap-2 transition-colors">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>소리 내어 읽었어요 (+20 XP)</span>
+          </button>
+        </div>
+
+        <div id="speak-feedback" class="hidden p-3.5 rounded-xl text-sm"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WORDBOOK -->
+    <section id="tab-wordbook" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">나만의 영어 단어장</h2>
+            <p class="text-xs text-slate-500">저장한 표현을 플래시카드로 복습하고 직접 추가해 보세요.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-toggle-flashcard" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="flip-horizontal" class="w-4 h-4"></i>
+              <span>플래시카드 모드</span>
+            </button>
+            <button id="btn-open-add-word" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>표현 추가</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+          <button data-wb-filter="all" class="wb-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">전체</button>
+          <button data-wb-filter="learning" class="wb-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">암기 중</button>
+          <button data-wb-filter="mastered" class="wb-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">암기 완료</button>
+        </div>
+
+        <!-- Flashcard View (Hidden by default) -->
+        <div id="flashcard-area" class="hidden space-y-4 pt-2">
+          <div class="perspective-1000 w-full max-w-md mx-auto">
+            <div id="flashcard-inner" class="relative w-full h-56 cursor-pointer transition-transform duration-500 preserve-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-md">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-200 mb-2">탭해서 뜻 확인하기</span>
+                <p id="fc-front-en" class="font-en text-2xl font-extrabold"></p>
+                <button id="fc-play-btn" class="mt-4 px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>발음 듣기</span>
+                </button>
+              </div>
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-indigo-200 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-md">
+                <p id="fc-back-ko" class="text-xl font-bold text-slate-900 mb-2"></p>
+                <p id="fc-back-ex" class="font-en text-xs text-slate-500"></p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-3">
+            <button id="fc-prev" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">이전</button>
+            <span id="fc-index" class="text-xs font-bold text-slate-600">1 / 1</span>
+            <button id="fc-mark-mastered" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">암기 완료!</button>
+            <button id="fc-next" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">다음</button>
+          </div>
+        </div>
+
+        <!-- Word List -->
+        <div id="wordbook-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SITUATIONS -->
+    <section id="tab-situations" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">상황별 실전 회화</h2>
+            <p class="text-xs text-slate-500">문장을 눌러 원어민 발음을 듣고, 해석을 가리며 연습하세요.</p>
+          </div>
+          <button id="btn-toggle-ko-sub" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+            <span id="toggle-ko-label">한국어 해석 가리기</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1" id="situation-pills"></div>
+
+        <div id="situation-dialogue" class="space-y-3 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STATS & SETTINGS -->
+    <section id="tab-stats" class="hidden space-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">누적 경험치</p>
+          <p id="stat-xp" class="text-2xl font-extrabold text-indigo-600 mt-1">0 XP</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">연속 학습</p>
+          <p id="stat-streak" class="text-2xl font-extrabold text-amber-500 mt-1">0일</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">완료한 레슨</p>
+          <p id="stat-lessons" class="text-2xl font-extrabold text-emerald-600 mt-1">0개</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">단어장 암기</p>
+          <p id="stat-mastered" class="text-2xl font-extrabold text-slate-800 mt-1">0개</p>
+        </div>
+      </div>
+
+      <!-- Weekly Tracker -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-slate-900">이번 주 학습 출석부</h3>
+          <span class="text-xs text-slate-500">매일 1개 이상 완료 시 출석 인정</span>
+        </div>
+        <div id="weekly-tracker" class="grid grid-cols-7 gap-2"></div>
+      </div>
+
+      <!-- Preferences & Reset -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <h3 class="text-base font-bold text-slate-900">학습 설정</h3>
+        <div class="flex flex-wrap items-center justify-between gap-3 py-2 border-b border-slate-100">
+          <div>
+            <p class="text-sm font-semibold text-slate-800">음성 속도 기본값</p>
+            <p class="text-xs text-slate-500">예문과 쉐도잉 재생 속도를 조절합니다.</p>
+          </div>
+          <select id="pref-tts-rate" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700">
+            <option value="0.8">조금 느리게 (0.8x)</option>
+            <option value="0.95" selected>자연스럽게 (0.95x)</option>
+            <option value="1.1">빠르게 (1.1x)</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div>
+            <p class="text-sm font-semibold text-slate-800">학습 데이터 초기화</p>
+            <p class="text-xs text-slate-500">저장된 XP, 출석 기록, 단어장을 초기화합니다.</p>
+          </div>
+          <button id="btn-reset-confirm-open" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-colors">
+            기록 초기화
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Word Modal -->
+  <div id="modal-add-word" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">나만의 영어 표현 추가</h3>
+        <button id="btn-close-add-word" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-add-word" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">영어 표현 *</label>
+          <input id="input-word-en" type="text" required placeholder="예: It slipped my mind." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">한국어 뜻 *</label>
+          <input id="input-word-ko" type="text" required placeholder="예: 깜빡 잊어버렸어." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">예문 (선택)</label>
+          <input id="input-word-ex" type="text" placeholder="예: Sorry I didn't call back, it completely slipped my mind." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-add-word" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 class="text-base font-bold text-slate-900">학습 기록을 초기화할까요?</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">누적 XP, 연속 학습일, 완료한 레슨 및 추가한 단어장 데이터가 모두 처음 상태로 돌아갑니다.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-reset-cancel" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">취소</button>
+        <button id="btn-reset-execute" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // ==================== CURRICULUM DATA ====================
+    const CURRICULUM = {
+      beginner: [
+        {
+          id: 'beg-1',
+          dayLabel: 'Day 1 · 일상 동의',
+          expr: "I'm down for that.",
+          phonetic: '[아임 다운 포 댓] · "for"는 약하게 "퍼"처럼 발음',
+          meaning: '나도 좋아, 나도 콜이야!',
+          nuance: '친구와 약속을 잡거나 무언가를 제안받았을 때 "I agree"나 "Okay"보다 훨씬 자연스럽고 신나는 느낌을 주는 원어민 필수 표현입니다.',
+          konglish: 'I am okay with that. / Good idea.',
+          native: "I'm down for that! / Count me in!",
+          examples: [
+            { en: "Want to grab some coffee after work? — Sure, I'm down for that.", ko: "퇴근하고 커피 한잔할래? — 응, 나도 좋아!" },
+            { en: "We're thinking of going hiking this Saturday if you're down.", ko: "이번 토요일에 등산 갈까 하는데, 너도 갈래?" }
+          ],
+          speak: { en: "Sure, I'm down for that. Let's meet at five.", ko: "응, 나도 좋아. 5시에 만나자." },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '친구가 "오늘 밤에 치킨 먹을래?"라고 물었을 때 "나도 완전 콜이야!"라고 답하려면?',
+              options: ["I'm down for that.", "I'm up to you.", "I'm low for that.", "I'm into my mind."],
+              answer: 0,
+              explanation: '"be down for ~"는 "~에 찬성이다, 함께하고 싶다"라는 뜻의 아주 흔한 회화 표현입니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '빈칸에 알맞은 전치사를 고르세요: "I\'m down ___ pizza tonight."',
+              options: ['for', 'at', 'by', 'on'],
+              answer: 0,
+              explanation: '특정 음식이나 활동을 함께하고 싶을 때는 "down for + 명사" 형태를 씁니다.'
+            },
+            {
+              type: 'order',
+              prompt: '단어를 순서대로 눌러 문장을 완성하세요: "나도 그거 완전 찬성이야."',
+              words: ['that.', 'down', "I'm", 'for'],
+              answer: "I'm down for that.",
+              explanation: "주어+동사(I'm) 뒤에 down for that 순서로 배열합니다."
+            }
+          ]
+        },
+        {
+          id: 'beg-2',
+          dayLabel: 'Day 2 · 주문 & 요청',
+          expr: 'Can I get this to go?',
+          phonetic: '[캔 아이 겟 디스 투 고] · "get this"를 부드럽게 이어 발음',
+          meaning: '이거 포장해 주시겠어요?',
+          nuance: '한국에서는 흔히 "Take out"을 쓰지만, 미국 등 북미권 식당이나 카페에서는 주문할 때 "for here(매장)" vs "to go(포장)"를 훨씬 많이 사용합니다.',
+          konglish: 'Please give me take out.',
+          native: 'Can I get this to go, please?',
+          examples: [
+            { en: 'Can I get an iced Americano to go?', ko: '아이스 아메리카노 한 잔 테이크아웃(포장)으로 주시겠어요?' },
+            { en: 'Is this for here or to go?', ko: '매장에서 드시나요, 가져가시나요?' }
+          ],
+          speak: { en: 'Can I get an iced latte to go, please?', ko: '아이스 라떼 한 잔 포장해 주시겠어요?' },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '미국 카페에서 "포장해 주세요"라고 말할 때 가장 자연스러운 표현은?',
+              options: ['Take out, please.', 'Can I get this to go?', 'Pack this out, please.', 'For go, please.'],
+              answer: 1,
+              explanation: '북미권에서는 "take out"을 명사(음식 종류)로 주로 쓰고, 포장 요청은 "to go"라고 합니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '점원의 질문 완성하기: "Is that for ___ or to go?"',
+              options: ['here', 'there', 'stay', 'eat'],
+              answer: 0,
+              explanation: '매장 식사는 "for here", 포장은 "to go"가 짝꿍 표현입니다.'
+            },
+            {
+              type: 'order',
+              prompt: '단어를 배열하세요: "이거 포장할 수 있을까요?"',
+              words: ['to', 'Can', 'this', 'get', 'I', 'go?'],
+              answer: 'Can I get this to go?',
+              explanation: 'Can I get + 목적어 + to go? 패턴을 입에 익혀두면 어디서든 쓸 수 있습니다.'
+            }
+          ]
+        },
+        {
+          id: 'beg-3',
+          dayLabel: 'Day 3 · 가벼운 거절',
+          expr: "I'm good, thanks.",
+          phonetic: '[아임 굿 땡스] · 미소와 함께 가볍게',
+          meaning: '괜찮아요, 사양할게요.',
+          nuance: '직원이 물을 더 줄지 묻거나, 친구가 음식을 권할 때 거절하는 표현입니다. "No, thank you"보다 부드럽고 친근하게 거절할 때 씁니다.',
+          konglish: 'No, I hate it. / No, I do not want.',
+          native: "I'm good, thanks! / I'm all set.",
+          examples: [
+            { en: 'Would you like a receipt? — No, I’m good, thanks.', ko: '영수증 드릴까요? — 아뇨, 괜찮습니다.' },
+            { en: 'Do you need a bag? — I’m good, I have my own.', ko: '봉투 필요하신가요? — 괜찮아요, 제 가방 있어요.' }
+          ],
+          speak: { en: "I'm good, thanks. Have a great day!", ko: "괜찮아요, 감사합니다. 좋은 하루 보내세요!" },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '계산대에서 "영수증 드릴까요?"라는 물음에 정중히 거절하는 말은?',
+              options: ["I'm good, thanks.", "I'm bad, thanks.", "You're welcome.", "Don't give me."],
+              answer: 0,
+              explanation: '"I\'m good"은 상황에 따라 "난 괜찮아(필요 없어)"라는 정중한 거절의 의미로 매우 자주 쓰입니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '"더 필요한 거 없으세요?"에 "다 됐어요"라고 답하기: "I\'m all ___."',
+              options: ['set', 'done', 'good', 'ready'],
+              answer: 0,
+              explanation: '"I\'m all set." 역시 "준비 다 됐어요 / 더 필요한 것 없어요"라는 뜻의 실전 표현입니다.'
+            },
+            {
+              type: 'order',
+              prompt: '문장을 완성하세요: "괜찮아요, 제 가방이 있어요."',
+              words: ['have', 'my', "I'm", 'own.', 'I', 'good,'],
+              answer: "I'm good, I have my own.",
+              explanation: "I'm good, 뒤에 이유를 간단히 덧붙이면 더욱 자연스럽습니다."
+            }
+          ]
+        }
+      ],
+      intermediate: [
+        {
+          id: 'int-1',
+          dayLabel: 'Day 1 · 깜빡했을 때',
+          expr: 'It completely slipped my mind.',
+          phonetic: '[잇 컴플리틀리 슬립트 마이 마인드]',
+          meaning: '완전히 깜빡 잊어버렸어.',
+          nuance: '단순히 "I forgot"이라고 하면 약간 성의 없게 들릴 수 있는데, "내 머릿속에서 스르르 빠져나갔다"는 뉘앙스의 이 표현을 쓰면 훨씬 자연스럽고 부드럽습니다.',
+          konglish: 'I totally forgot it.',
+          native: 'It completely slipped my mind.',
+          examples: [
+            { en: "I'm so sorry I didn't text you back—it completely slipped my mind.", ko: '답장 못 해서 정말 미안해, 완전히 깜빡했어.' },
+            { en: 'Her birthday totally slipped my mind this year.', ko: '올해 그녀의 생일을 완전 까먹고 있었네.' }
+          ],
+          speak: { en: 'Sorry about that, it completely slipped my mind.', ko: '그거 미안해요, 완전히 깜빡했네요.' },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '"할 일을 완전히 까먹었어"를 세련된 원어민 표현으로 바꾼 것은?',
+              options: ['It slipped my mind.', 'It dropped my head.', 'It missed my brain.', 'It left my think.'],
+              answer: 0,
+              explanation: 'slip은 "미끄러지다"라는 뜻으로, 기억에서 스르르 빠져나갔다는 비유적 표현입니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '빈칸 채우기: "It completely ___ my mind."',
+              options: ['slipped', 'slept', 'slid', 'skipped'],
+              answer: 0,
+              explanation: '과거형 slipped를 사용해 이미 잊어버린 상황을 나타냅니다.'
+            },
+            {
+              type: 'order',
+              prompt: '단어를 배열하세요: "그게 내 머릿속에서 완전히 빠져나갔어."',
+              words: ['my', 'slipped', 'completely', 'mind.', 'It'],
+              answer: 'It completely slipped my mind.',
+              explanation: '부사 completely가 동사 slipped 앞에서 강조 역할을 합니다.'
+            }
+          ]
+        },
+        {
+          id: 'int-2',
+          dayLabel: 'Day 2 · 유동적인 계획',
+          expr: "Let's play it by ear.",
+          phonetic: '[렛츠 플레이 잇 바이 이어]',
+          meaning: '그때 상황 봐서 결정하자.',
+          nuance: '악보 없이 귀로 들리는 대로 연주하는 데서 유래한 표현입니다. 여행이나 주말 계획을 미리 못 정하고 유동적으로 움직일 때 필수입니다.',
+          konglish: "Let's decide depending on the situation.",
+          native: "Let's just play it by ear.",
+          examples: [
+            { en: "We don't know what the weather will be like, so let's play it by ear.", ko: '날씨가 어떨지 모르니 상황 봐서 정하자.' },
+            { en: 'I have a rough plan, but we can play it by ear.', ko: '대략적인 계획은 있는데, 그때그때 맞춰가도 돼.' }
+          ],
+          speak: { en: "I'm not sure yet, so let's just play it by ear.", ko: "아직 확실치 않으니 그때 상황 봐서 정하자." },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '"계획을 딱 정하지 말고 그때 상황 봐서 하자"는 뜻의 관용구는?',
+              options: ['play it by ear', 'see it by eye', 'make it by hand', 'run it by foot'],
+              answer: 0,
+              explanation: 'play it by ear는 즉흥적으로, 상황에 따라 유동적으로 대처한다는 뜻입니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '빈칸 채우기: "Let\'s play it ___ ear."',
+              options: ['by', 'with', 'on', 'to'],
+              answer: 0,
+              explanation: '전치사 by와 함께 쓰여 관용구를 이룹니다.'
+            },
+            {
+              type: 'order',
+              prompt: '문장을 완성하세요: "그냥 상황 봐서 정하자."',
+              words: ['ear.', 'just', 'by', "Let's", 'it', 'play'],
+              answer: "Let's just play it by ear.",
+              explanation: "Let's just + 동사원형 구문으로 부드럽게 제안할 수 있습니다."
+            }
+          ]
+        },
+        {
+          id: 'int-3',
+          dayLabel: 'Day 3 · 정보 걸러 듣기',
+          expr: 'Take it with a grain of salt.',
+          phonetic: '[테이크 잇 위드 어 그레인 오브 솔트]',
+          meaning: '너무 곧이곧대로 믿지는 마 (적당히 걸러 들어).',
+          nuance: '소금 한 알을 곁들여 삼키듯, 소문이나 인터넷 후기, 과장된 이야기를 100% 믿지 말고 비판적으로 받아들이라고 조언할 때 씁니다.',
+          konglish: "Don't believe it 100 percent.",
+          native: 'Take it with a grain of salt.',
+          examples: [
+            { en: 'Online reviews can be biased, so take them with a grain of salt.', ko: '온라인 리뷰는 편향될 수 있으니 적당히 걸러서 봐.' },
+            { en: 'He tends to exaggerate, so I take what he says with a grain of salt.', ko: '그 사람은 과장하는 경향이 있어서 난 그 사람 말을 반만 믿어.' }
+          ],
+          speak: { en: 'Take those rumors with a grain of salt.', ko: '그 소문들은 적당히 걸러 들어.' },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '친구가 들은 소문을 전할 때 "그거 100% 다 믿지는 마"라고 말하려면?',
+              options: ['Take it with a grain of salt.', 'Take it with a cup of sugar.', 'Eat it with a piece of bread.', 'Hold it with a drop of water.'],
+              answer: 0,
+              explanation: 'with a grain of salt는 약간의 의심을 품고 걸러 듣는다는 대표적인 영어 숙어입니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '빈칸 채우기: "Take it with a ___ of salt."',
+              options: ['grain', 'spoon', 'box', 'slice'],
+              answer: 0,
+              explanation: '아주 적은 양을 뜻하는 grain(알갱이)을 씁니다.'
+            },
+            {
+              type: 'order',
+              prompt: '문장을 배열하세요: "그 리뷰들은 걸러서 받아들여."',
+              words: ['salt.', 'of', 'reviews', 'grain', 'a', 'with', 'Take', 'those'],
+              answer: 'Take those reviews with a grain of salt.',
+              explanation: 'Take + 목적어 + with a grain of salt 순서입니다.'
+            }
+          ]
+        }
+      ],
+      business: [
+        {
+          id: 'biz-1',
+          dayLabel: 'Day 1 · 의견 일치 확인',
+          expr: "Let's make sure we're on the same page.",
+          phonetic: '[렛츠 메이크 슈어 위아 온 더 세임 페이지]',
+          meaning: '서로 이해한 내용이 같은지 확인하고 넘어가죠.',
+          nuance: '비즈니스 회의에서 오해를 방지하기 위해 "우리 지금 같은 방향을 보고 있는 거죠?"라고 확인하는 가장 프로페셔널한 표현입니다.',
+          konglish: 'Do we think the same thing?',
+          native: "Let's make sure we're on the same page.",
+          examples: [
+            { en: "Before we wrap up, let's make sure we're on the same page about the deadline.", ko: '마무리하기 전에, 마감일에 대해 서로 같은 내용으로 이해했는지 확인합시다.' },
+            { en: 'Are we all on the same page regarding the budget?', ko: '예산에 관해서는 모두 의견이 일치하나요?' }
+          ],
+          speak: { en: "Let's make sure we're on the same page before we start.", ko: "시작하기 전에 서로 이해한 내용이 같은지 확인합시다." },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '회의 중 "서로 같은 뜻으로 이해하고 있는지 확인하자"는 비즈니스 표현은?',
+              options: ['be on the same page', 'be on the same book', 'read the same paper', 'write the same line'],
+              answer: 0,
+              explanation: '책의 같은 페이지를 함께 보고 있다는 뜻에서 "같은 이해/합의를 공유하다"로 쓰입니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '빈칸 채우기: "Are we all ___ the same page?"',
+              options: ['on', 'in', 'at', 'with'],
+              answer: 0,
+              explanation: '페이지 위라는 개념이므로 전치사 on을 사용합니다.'
+            },
+            {
+              type: 'order',
+              prompt: '문장을 배열하세요: "우리가 같은 이해를 하고 있는지 확인합시다."',
+              words: ['same', 'make', 'the', "we're", 'page.', "Let's", 'on', 'sure'],
+              answer: "Let's make sure we're on the same page.",
+              explanation: "Let's make sure + 주어 + 동사 패턴은 회의에서 매우 유용합니다."
+            }
+          ]
+        },
+        {
+          id: 'biz-2',
+          dayLabel: 'Day 2 · 일정 조율',
+          expr: 'Could we push the meeting back?',
+          phonetic: '[쿠드 위 푸시 더 미팅 백]',
+          meaning: '회의 일정을 조금 뒤로 미룰 수 있을까요?',
+          nuance: '일정을 연기할 때 "postpone"이나 "delay"도 맞지만, 실제 직장에서는 "push back(뒤로 밀다)" / "move up(앞당기다)"을 훨씬 많이 씁니다.',
+          konglish: 'Can we delay the meeting to later?',
+          native: 'Could we push the meeting back by an hour?',
+          examples: [
+            { en: 'Something urgent came up. Could we push the meeting back to 3 PM?', ko: '급한 일이 생겼어요. 회의를 오후 3시로 미룰 수 있을까요?' },
+            { en: 'Let’s push the launch date back by a week to polish the product.', ko: '제품 완성도를 높이기 위해 출시일을 일주일 미룹시다.' }
+          ],
+          speak: { en: 'Could we push the meeting back by thirty minutes?', ko: '회의를 30분만 뒤로 미룰 수 있을까요?' },
+          quizzes: [
+            {
+              type: 'choice',
+              prompt: '"일정을 뒤로 미루다"를 뜻하는 구동사는?',
+              options: ['push back', 'push up', 'pull in', 'bring down'],
+              answer: 0,
+              explanation: 'push back은 일정을 뒤로 미루다, 반대로 앞당기는 것은 move up / bring forward를 씁니다.'
+            },
+            {
+              type: 'fill',
+              prompt: '시간 차이 전치사 고르기: "Can we push it back ___ two days?"',
+              options: ['by', 'for', 'on', 'at'],
+              answer: 0,
+              explanation: '얼만큼 미루는지 차이를 나타낼 때 "by + 시간"을 씁니다.'
+            },
+            {
+              type: 'order',
+              prompt: '문장을 완성하세요: "회의를 3시로 미룰 수 있을까요?"',
+              words: ['back', 'Could', 'the', 'push', '3 PM?', 'we', 'meeting', 'to'],
+              answer: 'Could we push the meeting back to 3 PM?',
+              explanation: 'push + 목적어 + back + to + 시간 순서입니다.'
+            }
+          ]
+        }
+      ]
+    };
+
+    const SITUATIONS = [
+      {
+        id: 'cafe',
+        label: '☕ 카페 주문',
+        lines: [
+          { speaker: 'A', role: '직원', en: 'Hi, what can I get started for you today?', ko: '안녕하세요, 오늘 어떤 걸로 준비해 드릴까요?' },
+          { speaker: 'B', role: '나', en: 'Can I get a tall iced oat latte to go?', ko: '톨 사이즈 아이스 오트 라떼 포장으로 하나 주시겠어요?' },
+          { speaker: 'A', role: '직원', en: 'Sure thing. Would you like any room for cream or sugar?', ko: '네, 알겠습니다. 크림이나 설탕 넣을 공간 남겨드릴까요?' },
+          { speaker: 'B', role: '나', en: "I'm good, thanks. Just as it is.", ko: '아뇨 괜찮아요, 그대로 주시면 돼요.' }
+        ]
+      },
+      {
+        id: 'airport',
+        label: '✈️ 공항/입국심사',
+        lines: [
+          { speaker: 'A', role: '심사관', en: "What's the purpose of your visit?", ko: '방문 목적이 무엇인가요?' },
+          { speaker: 'B', role: '나', en: "I'm here for a five-day vacation.", ko: '5일간 휴가차 방문했습니다.' },
+          { speaker: 'A', role: '심사관', en: 'Where will you be staying?', ko: '어디에 머무르실 예정인가요?' },
+          { speaker: 'B', role: '나', en: "I'll be staying at a hotel near downtown.", ko: '시내 근처 호텔에 묵을 예정입니다.' }
+        ]
+      },
+      {
+        id: 'meeting',
+        label: '💼 비즈니스 미팅',
+        lines: [
+          { speaker: 'A', role: '동료', en: 'Thanks for hopping on the call on short notice.', ko: '갑작스럽게 통화에 참여해 주셔서 감사합니다.' },
+          { speaker: 'B', role: '나', en: "No problem at all. Let's make sure we're on the same page.", ko: '천만에요. 서로 이해한 내용이 같은지 확인하고 시작하죠.' },
+          { speaker: 'A', role: '동료', en: 'Sounds good. Should we walk through the timeline first?', ko: '좋습니다. 일정부터 먼저 살펴볼까요?' },
+          { speaker: 'B', role: '나', en: 'Yes, let’s dive right in.', ko: '네, 바로 시작하시죠.' }
+        ]
+      },
+      {
+        id: 'smalltalk',
+        label: '💬 일상 스몰토크',
+        lines: [
+          { speaker: 'A', role: '친구', en: 'How has your week been treating you?', ko: '이번 주 어떻게 보내고 있어?' },
+          { speaker: 'B', role: '나', en: "Pretty busy, honestly. I'm ready for the weekend.", ko: '솔직히 꽤 바빴어. 얼른 주말이 왔으면 좋겠어.' },
+          { speaker: 'A', role: '친구', en: 'Same here! Any fun plans coming up?', ko: '나도 마찬가지야! 재밌는 계획이라도 있어?' },
+          { speaker: 'B', role: '나', en: "Nothing set in stone yet—I'll probably play it by ear.", ko: '아직 딱 정한 건 없고, 그때 상황 봐서 움직이려구.' }
+        ]
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'haru_english_state_v1';
+    const DEFAULT_STATE = {
+      level: 'beginner',
+      dayIndex: 0,
+      xp: 0,
+      streak: 0,
+      lastActiveDate: null,
+      activeDates: [],
+      completedLessons: [],
+      todayDate: new Date().toISOString().slice(0, 10),
+      todayTasks: { expr: false, quiz: false, speak: false },
+      wordbook: [
+        {
+          id: 'wb-init-1',
+          en: "I'm down for that.",
+          ko: '나도 좋아, 나도 콜이야!',
+          ex: "Want to grab coffee? — Sure, I'm down for that.",
+          status: 'learning'
+        }
+      ],
+      ttsRate: 0.95
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        const today = new Date().toISOString().slice(0, 10);
+        if (parsed.todayDate !== today) {
+          parsed.todayDate = today;
+          parsed.todayTasks = { expr: false, quiz: false, speak: false };
+        }
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / sandbox restriction
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'today';
+    let quizIndex = 0;
+    let quizAnswered = false;
+    let selectedOrderWords = [];
+    let wbFilter = 'all';
+    let flashcardMode = false;
+    let flashcardIdx = 0;
+    let activeSituationId = 'cafe';
+    let hideKoSub = false;
+    let isRecording = false;
+    let recognition = null;
+
+    // ==================== UTILITIES ====================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function speakEnglish(text, rateOverride = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 음성 재생을 지원하지 않습니다.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = rateOverride || Number(state.ttsRate) || 0.95;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang.startsWith('en-US')) || voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('음성 재생 중 문제가 발생했습니다.');
+      }
+    }
+
+    function addXpAndMarkActive(amount, taskKey) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (taskKey && state.todayTasks[taskKey]) {
+        showToast('이미 오늘 완료한 학습이에요!');
+        return false;
+      }
+      if (taskKey) {
+        state.todayTasks[taskKey] = true;
+      }
+      state.xp += amount;
+
+      if (!state.activeDates.includes(today)) {
+        state.activeDates.push(today);
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        if (state.lastActiveDate === yesterday) {
+          state.streak += 1;
+        } else if (state.lastActiveDate !== today) {
+          state.streak = 1;
+        }
+        state.lastActiveDate = today;
+      }
+
+      const lesson = getCurrentLesson();
+      if (state.todayTasks.expr && state.todayTasks.quiz && state.todayTasks.speak) {
+        if (!state.completedLessons.includes(lesson.id)) {
+          state.completedLessons.push(lesson.id);
+        }
+      }
+
+      saveState();
+      renderHeaderAndStats();
+      renderProgressSteps();
+      return true;
+    }
+
+    function getCurrentLesson() {
+      const list = CURRICULUM[state.level] || CURRICULUM.beginner;
+      const idx = Math.min(state.dayIndex, list.length - 1);
+      return list[idx];
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderHeaderAndStats() {
+      document.getElementById('header-streak').textContent = `${state.streak}일`;
+      document.getElementById('header-xp').textContent = `${state.xp} XP`;
+      document.getElementById('wordbook-count-badge').textContent = state.wordbook.length;
+
+      document.getElementById('stat-xp').textContent = `${state.xp} XP`;
+      document.getElementById('stat-streak').textContent = `${state.streak}일`;
+      document.getElementById('stat-lessons').textContent = `${state.completedLessons.length}개`;
+      const masteredCount = state.wordbook.filter(w => w.status === 'mastered').length;
+      document.getElementById('stat-mastered').textContent = `${masteredCount}개`;
+    }
+
+    function renderProgressSteps() {
+      const doneCount = Object.values(state.todayTasks).filter(Boolean).length;
+      document.getElementById('daily-progress-text').textContent = `${doneCount} / 3 완료`;
+      document.getElementById('daily-progress-bar').style.width = `${(doneCount / 3) * 100}%`;
+
+      const map = [
+        { id: 'step-badge-expr', done: state.todayTasks.expr, label: '1. 핵심 표현' },
+        { id: 'step-badge-quiz', done: state.todayTasks.quiz, label: '2. 미니 퀴즈' },
+        { id: 'step-badge-speak', done: state.todayTasks.speak, label: '3. 말하기 연습' }
+      ];
+      map.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (item.done) {
+          el.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold';
+          el.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${item.label}</span>`;
+        } else {
+          el.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-200';
+          el.innerHTML = `<i data-lucide="circle" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${item.label}</span>`;
+        }
+      });
+
+      const btnExpr = document.getElementById('btn-complete-expr');
+      if (state.todayTasks.expr) {
+        btnExpr.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-semibold flex items-center justify-center gap-2';
+        btnExpr.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>오늘 표현 학습 완료!</span>';
+      } else {
+        btnExpr.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors';
+        btnExpr.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>표현 학습 완료 (+20 XP)</span>';
+      }
+      lucide.createIcons();
+    }
+
+    function renderDaySelector() {
+      const list = CURRICULUM[state.level] || CURRICULUM.beginner;
+      const select = document.getElementById('day-select');
+      select.innerHTML = list.map((l, i) => `<option value="${i}" ${i === state.dayIndex ? 'selected' : ''}>${l.dayLabel}</option>`).join('');
+
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        if (btn.dataset.level === state.level) {
+          btn.className = 'level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-600 shadow-sm';
+        } else {
+          btn.className = 'level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+        }
+      });
+    }
+
+    function renderLesson() {
+      const lesson = getCurrentLesson();
+      document.getElementById('lesson-tag').textContent = lesson.dayLabel;
+      document.getElementById('lesson-expr').textContent = lesson.expr;
+      document.getElementById('lesson-phonetic').textContent = lesson.phonetic;
+      document.getElementById('lesson-meaning').textContent = lesson.meaning;
+      document.getElementById('lesson-nuance').textContent = lesson.nuance;
+      document.getElementById('lesson-konglish').textContent = lesson.konglish;
+      document.getElementById('lesson-native').textContent = lesson.native;
+
+      const isSaved = state.wordbook.some(w => w.en.toLowerCase() === lesson.expr.toLowerCase());
+      const bmBtn = document.getElementById('btn-bookmark-expr');
+      bmBtn.className = isSaved
+        ? 'p-2.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-500 transition-colors'
+        : 'p-2.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-slate-400 transition-colors';
+
+      const exContainer = document.getElementById('lesson-examples');
+      exContainer.innerHTML = lesson.examples.map((ex, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <p class="font-en text-sm font-semibold text-slate-900">${ex.en}</p>
+            <p class="text-xs text-slate-500">${ex.ko}</p>
+          </div>
+          <button data-ex-idx="${idx}" class="btn-play-example p-2 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 shrink-0 transition-colors" title="예문 듣기">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('speak-target-en').textContent = lesson.speak.en;
+      document.getElementById('speak-target-ko').textContent = lesson.speak.ko;
+      document.getElementById('speak-feedback').classList.add('hidden');
+
+      quizIndex = 0;
+      quizAnswered = false;
+      selectedOrderWords = [];
+      renderQuiz();
+      renderProgressSteps();
+      lucide.createIcons();
+    }
+
+    function renderQuiz() {
+      const lesson = getCurrentLesson();
+      const q = lesson.quizzes[quizIndex];
+      document.getElementById('quiz-counter').textContent = `${quizIndex + 1} / ${lesson.quizzes.length}`;
+      const container = document.getElementById('quiz-container');
+      quizAnswered = false;
+      selectedOrderWords = [];
+
+      if (q.type === 'choice' || q.type === 'fill') {
+        container.innerHTML = `
+          <p class="text-sm font-semibold text-slate-800 leading-relaxed">${q.prompt}</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${q.options.map((opt, i) => `
+              <button data-opt="${i}" class="quiz-opt-btn text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-sm font-medium text-slate-800 transition-all font-en">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-result-box" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+          <div class="flex justify-end">
+            <button id="btn-next-quiz" class="hidden px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+              ${quizIndex < lesson.quizzes.length - 1 ? '다음 문제 →' : '퀴즈 완료 (+30 XP)'}
+            </button>
+          </div>
+        `;
+      } else if (q.type === 'order') {
+        container.innerHTML = `
+          <p class="text-sm font-semibold text-slate-800 leading-relaxed">${q.prompt}</p>
+          <div id="order-dropzone" class="min-h-14 p-3 rounded-xl bg-slate-50 border-2 border-dashed border-slate-200 flex flex-wrap gap-2 items-center">
+            <span class="text-xs text-slate-400">아래 단어를 순서대로 탭하세요</span>
+          </div>
+          <div id="order-bank" class="flex flex-wrap gap-2">
+            ${q.words.map((w, i) => `
+              <button data-word-idx="${i}" class="order-word-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 text-sm font-semibold text-slate-800 font-en shadow-2xs transition-all">
+                ${w}
+              </button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-order-reset" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">다시 배열</button>
+            <button id="btn-order-check" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">정답 확인</button>
+          </div>
+          <div id="quiz-result-box" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+          <div class="flex justify-end">
+            <button id="btn-next-quiz" class="hidden px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+              ${quizIndex < lesson.quizzes.length - 1 ? '다음 문제 →' : '퀴즈 완료 (+30 XP)'}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function showQuizResult(isCorrect, explanation, audioText) {
+      quizAnswered = true;
+      const box = document.getElementById('quiz-result-box');
+      box.classList.remove('hidden');
+      if (isCorrect) {
+        box.className = 'p-3.5 rounded-xl text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+        box.innerHTML = `<p class="font-bold mb-1">🎉 정답입니다!</p><p>${explanation}</p>`;
+        if (audioText) speakEnglish(audioText);
+      } else {
+        box.className = 'p-3.5 rounded-xl text-xs leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+        box.innerHTML = `<p class="font-bold mb-1">💡 아쉬워요! 해설을 확인해 보세요.</p><p>${explanation}</p>`;
+      }
+      document.getElementById('btn-next-quiz').classList.remove('hidden');
+    }
+
+    function renderWordbook() {
+      const filtered = state.wordbook.filter(w => {
+        if (wbFilter === 'all') return true;
+        return w.status === wbFilter;
+      });
+
+      document.querySelectorAll('.wb-filter-btn').forEach(btn => {
+        if (btn.dataset.wbFilter === wbFilter) {
+          btn.className = 'wb-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white';
+        } else {
+          btn.className = 'wb-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      const listEl = document.getElementById('wordbook-list');
+      const fcArea = document.getElementById('flashcard-area');
+
+      if (flashcardMode && filtered.length > 0) {
+        fcArea.classList.remove('hidden');
+        flashcardIdx = Math.min(flashcardIdx, filtered.length - 1);
+        const item = filtered[flashcardIdx];
+        document.getElementById('fc-front-en').textContent = item.en;
+        document.getElementById('fc-back-ko').textContent = item.ko;
+        document.getElementById('fc-back-ex').textContent = item.ex || '';
+        document.getElementById('fc-index').textContent = `${flashcardIdx + 1} / ${filtered.length}`;
+        document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+      } else {
+        fcArea.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-slate-400">해당 조건에 저장된 표현이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(w => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-en text-base font-bold text-slate-900">${w.en}</p>
+              <button data-wb-play="${w.id}" class="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 shrink-0">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <p class="text-sm font-medium text-slate-700 mt-1">${w.ko}</p>
+            ${w.ex ? `<p class="font-en text-xs text-slate-500 mt-1.5">${w.ex}</p>` : ''}
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200/70">
+            <button data-wb-toggle="${w.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${w.status === 'mastered' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+              ${w.status === 'mastered' ? '✓ 암기 완료' : '암기 중 (클릭해 완료)'}
+            </button>
+            <button data-wb-del="${w.id}" class="text-slate-400 hover:text-rose-600 p-1" title="삭제">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderSituations() {
+      const pills = document.getElementById('situation-pills');
+      pills.innerHTML = SITUATIONS.map(s => `
+        <button data-sit="${s.id}" class="sit-pill-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${s.id === activeSituationId ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+          ${s.label}
+        </button>
+      `).join('');
+
+      const current = SITUATIONS.find(s => s.id === activeSituationId) || SITUATIONS[0];
+      const dialogueEl = document.getElementById('situation-dialogue');
+      dialogueEl.innerHTML = current.lines.map((line, idx) => {
+        const isMe = line.speaker === 'B';
+        return `
+          <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+            <button data-line-idx="${idx}" class="sit-line-btn max-w-[88%] sm:max-w-[75%] text-left p-3.5 rounded-2xl border transition-all ${isMe ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700' : 'bg-slate-50 text-slate-900 border-slate-200 hover:bg-slate-100'}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold ${isMe ? 'text-indigo-200' : 'text-slate-500'}">${line.role}</span>
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 ${isMe ? 'text-indigo-200' : 'text-slate-400'}"></i>
+              </div>
+              <p class="font-en text-sm font-semibold">${line.en}</p>
+              <p class="text-xs mt-1 ${isMe ? 'text-indigo-100' : 'text-slate-500'} ${hideKoSub ? 'hidden' : ''}">${line.ko}</p>
+            </button>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderWeeklyTracker() {
+      const container = document.getElementById('weekly-tracker');
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const cells = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000);
+        const iso = d.toISOString().slice(0, 10);
+        const dayName = days[d.getDay()];
+        const active = state.activeDates.includes(iso);
+        const isToday = i === 0;
+        cells.push(`
+          <div class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl border ${active ? 'bg-emerald-50 border-emerald-200' : isToday ? 'bg-indigo-50/50 border-indigo-200' : 'bg-slate-50 border-slate-200'}">
+            <span class="text-[11px] font-semibold ${isToday ? 'text-indigo-600' : 'text-slate-500'}">${isToday ? '오늘' : dayName}</span>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center ${active ? 'bg-emerald-500 text-white' : 'bg-white border border-slate-200 text-slate-300'}">
+              <i data-lucide="${active ? 'check' : 'minus'}" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        `);
+      }
+      container.innerHTML = cells.join('');
+      lucide.createIcons();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.nav-tab').forEach(b => {
+          b.className = b.dataset.tab === activeTab
+            ? 'nav-tab flex items-center gap-1.5 px-3 py-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap transition-colors'
+            : 'nav-tab flex items-center gap-1.5 px-3 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors';
+        });
+        ['today', 'wordbook', 'situations', 'stats'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== activeTab);
+        });
+        if (activeTab === 'wordbook') renderWordbook();
+        if (activeTab === 'situations') renderSituations();
+        if (activeTab === 'stats') {
+          renderHeaderAndStats();
+          renderWeeklyTracker();
+        }
+      });
+    });
+
+    document.querySelectorAll('.level-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.level = btn.dataset.level;
+        state.dayIndex = 0;
+        saveState();
+        renderDaySelector();
+        renderLesson();
+      });
+    });
+
+    document.getElementById('day-select').addEventListener('change', e => {
+      state.dayIndex = Number(e.target.value) || 0;
+      saveState();
+      renderLesson();
+    });
+
+    document.getElementById('btn-tts-normal').addEventListener('click', () => {
+      speakEnglish(getCurrentLesson().expr);
+    });
+
+    document.getElementById('btn-tts-slow').addEventListener('click', () => {
+      speakEnglish(getCurrentLesson().expr, 0.72);
+    });
+
+    document.getElementById('btn-bookmark-expr').addEventListener('click', () => {
+      const lesson = getCurrentLesson();
+      const idx = state.wordbook.findIndex(w => w.en.toLowerCase() === lesson.expr.toLowerCase());
+      if (idx >= 0) {
+        state.wordbook.splice(idx, 1);
+        showToast('단어장에서 제거했어요.');
+      } else {
+        state.wordbook.unshift({
+          id: 'wb-' + Date.now(),
+          en: lesson.expr,
+          ko: lesson.meaning,
+          ex: lesson.examples[0]?.en || '',
+          status: 'learning'
+        });
+        showToast('단어장에 저장했어요!');
+      }
+      saveState();
+      renderHeaderAndStats();
+      renderLesson();
+    });
+
+    document.getElementById('lesson-examples').addEventListener('click', e => {
+      const btn = e.target.closest('.btn-play-example');
+      if (!btn) return;
+      const idx = Number(btn.dataset.exIdx);
+      const ex = getCurrentLesson().examples[idx];
+      if (ex) speakEnglish(ex.en);
+    });
+
+    document.getElementById('btn-complete-expr').addEventListener('click', () => {
+      if (addXpAndMarkActive(20, 'expr')) {
+        showToast('오늘의 핵심 표현 완료! +20 XP');
+      }
+    });
+
+    // Quiz Delegation
+    document.getElementById('quiz-container').addEventListener('click', e => {
+      const lesson = getCurrentLesson();
+      const q = lesson.quizzes[quizIndex];
+
+      const optBtn = e.target.closest('.quiz-opt-btn');
+      if (optBtn && !quizAnswered) {
+        const chosen = Number(optBtn.dataset.opt);
+        const isCorrect = chosen === q.answer;
+        document.querySelectorAll('.quiz-opt-btn').forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) {
+            b.className = 'quiz-opt-btn text-left px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-900 font-en';
+          } else if (i === chosen && !isCorrect) {
+            b.className = 'quiz-opt-btn text-left px-4 py-3 rounded-xl border-2 border-rose-400 bg-rose-50 text-sm font-medium text-rose-900 font-en';
+          }
+        });
+        showQuizResult(isCorrect, q.explanation, q.options[q.answer]);
+        return;
+      }
+
+      const wordBtn = e.target.closest('.order-word-btn');
+      if (wordBtn && !quizAnswered) {
+        const idx = Number(wordBtn.dataset.wordIdx);
+        if (selectedOrderWords.includes(idx)) return;
+        selectedOrderWords.push(idx);
+        wordBtn.classList.add('opacity-40', 'pointer-events-none');
+        const dropzone = document.getElementById('order-dropzone');
+        dropzone.innerHTML = selectedOrderWords.map(i => `
+          <span class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold font-en">${q.words[i]}</span>
+        `).join('');
+        return;
+      }
+
+      if (e.target.id === 'btn-order-reset' && !quizAnswered) {
+        selectedOrderWords = [];
+        document.getElementById('order-dropzone').innerHTML = '<span class="text-xs text-slate-400">아래 단어를 순서대로 탭하세요</span>';
+        document.querySelectorAll('.order-word-btn').forEach(b => b.classList.remove('opacity-40', 'pointer-events-none'));
+        return;
+      }
+
+      if (e.target.id === 'btn-order-check' && !quizAnswered) {
+        if (selectedOrderWords.length < q.words.length) {
+          showToast('모든 단어를 순서대로 선택해 주세요.');
+          return;
+        }
+        const userSentence = selectedOrderWords.map(i => q.words[i]).join(' ');
+        const isCorrect = userSentence === q.answer;
+        showQuizResult(isCorrect, `${q.explanation} (정답: "${q.answer}")`, q.answer);
+        return;
+      }
+
+      if (e.target.id === 'btn-next-quiz') {
+        if (quizIndex < lesson.quizzes.length - 1) {
+          quizIndex += 1;
+          renderQuiz();
+        } else {
+          if (addXpAndMarkActive(30, 'quiz')) {
+            showToast('오늘의 미니 퀴즈 모두 완료! +30 XP');
+          }
+          quizIndex = 0;
+          renderQuiz();
+        }
+      }
+    });
+
+    // Speaking & Shadowing
+    document.getElementById('btn-speak-listen').addEventListener('click', () => {
+      speakEnglish(getCurrentLesson().speak.en);
+    });
+
+    document.getElementById('btn-speak-selfcheck').addEventListener('click', () => {
+      if (addXpAndMarkActive(20, 'speak')) {
+        showToast('쉐도잉 말하기 완료! +20 XP');
+      }
+    });
+
+    document.getElementById('btn-speak-record').addEventListener('click', () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const feedback = document.getElementById('speak-feedback');
+      const label = document.getElementById('speak-record-label');
+
+      if (!SpeechRec) {
+        feedback.classList.remove('hidden');
+        feedback.className = 'p-3.5 rounded-xl text-xs bg-amber-50 border border-amber-200 text-amber-900';
+        feedback.textContent = '현재 브라우저 환경에서는 마이크 음성 인식이 제한되어 있습니다. "먼저 들어보기"로 발음을 듣고 소리 내어 따라 읽은 뒤 "소리 내어 읽었어요" 버튼을 눌러 주세요!';
+        return;
+      }
+
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = 'en-US';
+        recognition.interimResults = false;
+        isRecording = true;
+        label.textContent = '듣고 있어요... (클릭해 중지)';
+
+        recognition.onresult = event => {
+          const transcript = event.results[0][0].transcript;
+          feedback.classList.remove('hidden');
+          feedback.className = 'p-3.5 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-900';
+          feedback.innerHTML = `<p class="font-bold mb-1">인식된 발음: "<span class="font-en">${transcript}</span>"</p><p>훌륭해요! 매일 소리 내어 말하면 입에 금방 붙습니다.</p>`;
+          addXpAndMarkActive(20, 'speak');
+        };
+        recognition.onerror = () => {
+          feedback.classList.remove('hidden');
+          feedback.className = 'p-3.5 rounded-xl text-xs bg-amber-50 border border-amber-200 text-amber-900';
+          feedback.textContent = '마이크 권한이 없거나 음성이 인식되지 않았습니다. 직접 소리 내어 읽고 "소리 내어 읽었어요"를 눌러 완료해 보세요.';
+        };
+        recognition.onend = () => {
+          isRecording = false;
+          label.textContent = '마이크로 따라 말하기';
+        };
+        recognition.start();
+      } catch (err) {
+        isRecording = false;
+        label.textContent = '마이크로 따라 말하기';
+      }
+    });
+
+    // Wordbook Events
+    document.querySelectorAll('.wb-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wbFilter = btn.dataset.wbFilter;
+        flashcardIdx = 0;
+        renderWordbook();
+      });
+    });
+
+    document.getElementById('btn-toggle-flashcard').addEventListener('click', () => {
+      flashcardMode = !flashcardMode;
+      renderWordbook();
+    });
+
+    document.getElementById('flashcard-inner').addEventListener('click', e => {
+      if (e.target.closest('#fc-play-btn')) return;
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180');
+    });
+
+    document.getElementById('fc-play-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      speakEnglish(document.getElementById('fc-front-en').textContent);
+    });
+
+    document.getElementById('fc-prev').addEventListener('click', () => {
+      const len = state.wordbook.filter(w => wbFilter === 'all' || w.status === wbFilter).length;
+      if (len === 0) return;
+      flashcardIdx = (flashcardIdx - 1 + len) % len;
+      renderWordbook();
+    });
+
+    document.getElementById('fc-next').addEventListener('click', () => {
+      const len = state.wordbook.filter(w => wbFilter === 'all' || w.status === wbFilter).length;
+      if (len === 0) return;
+      flashcardIdx = (flashcardIdx + 1) % len;
+      renderWordbook();
+    });
+
+    document.getElementById('fc-mark-mastered').addEventListener('click', () => {
+      const filtered = state.wordbook.filter(w => wbFilter === 'all' || w.status === wbFilter);
+      const item = filtered[flashcardIdx];
+      if (!item) return;
+      item.status = 'mastered';
+      saveState();
+      renderHeaderAndStats();
+      renderWordbook();
+      showToast('암기 완료로 표시했어요!');
+    });
+
+    document.getElementById('wordbook-list').addEventListener('click', e => {
+      const playBtn = e.target.closest('[data-wb-play]');
+      if (playBtn) {
+        const w = state.wordbook.find(x => x.id === playBtn.dataset.wbPlay);
+        if (w) speakEnglish(w.en);
+        return;
+      }
+      const toggleBtn = e.target.closest('[data-wb-toggle]');
+      if (toggleBtn) {
+        const w = state.wordbook.find(x => x.id === toggleBtn.dataset.wbToggle);
+        if (w) {
+          w.status = w.status === 'mastered' ? 'learning' : 'mastered';
+          saveState();
+          renderHeaderAndStats();
+          renderWordbook();
+        }
+        return;
+      }
+      const delBtn = e.target.closest('[data-wb-del]');
+      if (delBtn) {
+        state.wordbook = state.wordbook.filter(x => x.id !== delBtn.dataset.wbDel);
+        saveState();
+        renderHeaderAndStats();
+        renderWordbook();
+        renderLesson();
+      }
+    });
+
+    // Add Word Modal
+    document.getElementById('btn-open-add-word').addEventListener('click', () => {
+      document.getElementById('modal-add-word').classList.remove('hidden');
+    });
+    ['btn-close-add-word', 'btn-cancel-add-word'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        document.getElementById('modal-add-word').classList.add('hidden');
+      });
+    });
+    document.getElementById('form-add-word').addEventListener('submit', e => {
+      e.preventDefault();
+      const en = document.getElementById('input-word-en').value.trim();
+      const ko = document.getElementById('input-word-ko').value.trim();
+      const ex = document.getElementById('input-word-ex').value.trim();
+      if (!en || !ko) return;
+      state.wordbook.unshift({
+        id: 'wb-' + Date.now(),
+        en,
+        ko,
+        ex,
+        status: 'learning'
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('modal-add-word').classList.add('hidden');
+      renderHeaderAndStats();
+      renderWordbook();
+      showToast('새 표현을 단어장에 추가했어요!');
+    });
+
+    // Situations Events
+    document.getElementById('situation-pills').addEventListener('click', e => {
+      const btn = e.target.closest('.sit-pill-btn');
+      if (!btn) return;
+      activeSituationId = btn.dataset.sit;
+      renderSituations();
+    });
+
+    document.getElementById('situation-dialogue').addEventListener('click', e => {
+      const btn = e.target.closest('.sit-line-btn');
+      if (!btn) return;
+      const sit = SITUATIONS.find(s => s.id === activeSituationId);
+      const line = sit?.lines[Number(btn.dataset.lineIdx)];
+      if (line) speakEnglish(line.en);
+    });
+
+    document.getElementById('btn-toggle-ko-sub').addEventListener('click', () => {
+      hideKoSub = !hideKoSub;
+      document.getElementById('toggle-ko-label').textContent = hideKoSub ? '한국어 해석 보이기' : '한국어 해석 가리기';
+      renderSituations();
+    });
+
+    // Preferences & Reset
+    document.getElementById('pref-tts-rate').value = String(state.ttsRate || 0.95);
+    document.getElementById('pref-tts-rate').addEventListener('change', e => {
+      state.ttsRate = Number(e.target.value);
+      saveState();
+      showToast('음성 재생 속도를 저장했어요.');
+    });
+
+    document.getElementById('btn-reset-confirm-open').addEventListener('click', () => {
+      document.getElementById('modal-reset').classList.remove('hidden');
+    });
+    document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+      document.getElementById('modal-reset').classList.add('hidden');
+    });
+    document.getElementById('btn-reset-execute').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      document.getElementById('modal-reset').classList.add('hidden');
+      renderHeaderAndStats();
+      renderDaySelector();
+      renderLesson();
+      renderWeeklyTracker();
+      showToast('학습 기록을 초기화했어요.');
+    });
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeaderAndStats();
+      renderDaySelector();
+      renderLesson();
+      renderWeeklyTracker();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
